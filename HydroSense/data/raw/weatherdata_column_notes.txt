@@ -1,0 +1,18 @@
+Raw sensor file: weatherdata_raw_sensor.csv
+Source: HydroSense weather station, 15-minute interval readings, 2026-05-18
+Columns used for daily aggregation:
+  ts            = ISO8601 timestamp (UTC)
+  rg1tt         = Rain gauge 1 tip-total (mm per 15-min) — has constant 0.2 baseline offset
+  rg2tt         = Rain gauge 2 tip-total (mm per 15-min) — primary rainfall measurement
+  temp_sht      = SHT31 temperature sensor, °C (primary)
+  humidity_sht  = SHT31 relative humidity, %
+  wind_spd      = Wind speed, m/s
+  si1145_vis    = Visible light sensor (proxy for solar; normalised /1100 → solar_index)
+  press_bmx     = Barometric pressure, hPa
+
+Daily aggregation applied to produce weather_daily.csv Row 1 (2026-05-18):
+  rainfall_mm   = rg2tt.sum() = 62.8 mm  (heavy convective storm, Kenya long-rain season)
+  temperature_c = temp_sht.mean() = 20.6 °C
+  humidity_pct  = humidity_sht.mean() = 77.7 %
+  wind_speed_mps = wind_spd.mean() = 0.23 m/s
+  solar_index   = daytime si1145_vis.mean() / 1100 = 0.43
